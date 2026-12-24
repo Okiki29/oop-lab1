@@ -23,6 +23,7 @@ public class LibraryService {
         return books.size();
     }
 
+    public List<Book> getBooks() {
     public List<Book> getAllBooks() {
         return new ArrayList<>(books);
     }
@@ -39,6 +40,9 @@ public class LibraryService {
 
     public boolean removeBook(String title) {
         Book book = findBookByTitle(title);
+        if (book == null) {
+            return false;
+        }
 
         if (book == null) {
             return false;
