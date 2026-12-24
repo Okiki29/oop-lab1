@@ -1,25 +1,22 @@
 package ie.atu.oop.week1;
 
-public class Book
-{
+public class Book {
     private final String title;
     private final String author;
     private final int pageCount;
     private BookStatus status;
 
     public Book(String title, String author, int pageCount) {
-        if (title == null || title.isBlank())
-        {
+        if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Title cannot be null or empty");
         }
-        if (author == null || author.isBlank())
-        {
+        if (author == null || author.isBlank()) {
             throw new IllegalArgumentException("Author cannot be null or empty");
         }
-        if (pageCount < 1)
-        {
+        if (pageCount < 1) {
             throw new IllegalArgumentException("Page count cannot be less than 1");
         }
+
         this.title = title;
         this.author = author;
         this.pageCount = pageCount;
@@ -41,22 +38,18 @@ public class Book
     public BookStatus getStatus() {
         return status;
     }
-    public void borrowBook()
-    {
-        if(status == BookStatus.ON_LOAN)
-        {
-            throw new IllegalStateException("Book has already on a loan");
+
+    public void borrowBook() {
+        if (status == BookStatus.ON_LOAN) {
+            throw new IllegalStateException("Book has already been loaned");
         }
         status = BookStatus.ON_LOAN;
     }
-    public void returnBook()
-    {
-        if(status == BookStatus.AVAILABLE)
-        {
-            throw new IllegalStateException("Book has already returned");
+
+    public void returnBook() {
+        if (status == BookStatus.AVAILABLE) {
+            throw new IllegalStateException("Book has already been returned");
         }
         status = BookStatus.AVAILABLE;
     }
-
 }
-

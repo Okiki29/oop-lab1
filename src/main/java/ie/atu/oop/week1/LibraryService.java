@@ -1,3 +1,7 @@
+
+
+
+
 package ie.atu.oop.week1;
 
 import java.util.ArrayList;
@@ -11,6 +15,7 @@ public class LibraryService {
         if (book == null) {
             throw new IllegalArgumentException("Book must not be null");
         }
+
         books.add(book);
     }
 
@@ -19,6 +24,7 @@ public class LibraryService {
     }
 
     public List<Book> getBooks() {
+    public List<Book> getAllBooks() {
         return new ArrayList<>(books);
     }
 
@@ -28,6 +34,7 @@ public class LibraryService {
                 return book;
             }
         }
+
         return null;
     }
 
@@ -36,6 +43,11 @@ public class LibraryService {
         if (book == null) {
             return false;
         }
+
+        if (book == null) {
+            return false;
+        }
+
         books.remove(book);
         return true;
     }
@@ -47,6 +59,7 @@ public class LibraryService {
         }
 
         Book book = findBookByTitle(title);
+
         if (book == null) {
             return false;
         }
@@ -57,6 +70,7 @@ public class LibraryService {
 
     public boolean returnBook(String title) {
         Book book = findBookByTitle(title);
+
         if (book == null) {
             return false;
         }
